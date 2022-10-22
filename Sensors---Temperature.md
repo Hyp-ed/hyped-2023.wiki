@@ -1,7 +1,7 @@
 # Using I2C  to get values
 This will be a quick guide on how you would use commands to get values from the temperature sensor.
 
-## 1 - Wiring the temperature sensor to the BeagleBoard
+## 1 - Wiring the temperature sensor to the BeagleBone
 
 For this step just follow the image below to connect the pins to the right slots.
 
@@ -13,9 +13,9 @@ Blue wire I2C
 [height = 200px](https://hypedunlimited.slack.com/files/U02GDS794MB/F045ZJH5ZC4/image.png)
 
 
-## 2 - Going into the BeagleBoard ---
+## 2 - Going into the BeagleBone ---
 
-Once you connect the BeagleBoard to your laptop then open ubuntu and type in the command 
+Once you connect the BeagleBone to your laptop then open ubuntu and type in the command 
 
 `ssh debain@192.168.7.2`
 
@@ -28,9 +28,11 @@ It will then request a password from you which is temppwd
 
 Now use the below commands to get the required information from the board
 
-`i2cdetect` -l -- lists all the different __ on the beagleboard
+`i2cdetect` -l -- lists all the different __ on the beaglebone
 
 `i2cdetect -r 2` -- connect to the i2c 2nd bus, a table to registries will appear and the relevant register names would appear e.g. 38 3f
+
+The next step is to set each of the modes for the addresses of the beaglebone on the buses to a continuous mode so that it would constantly be getting new information from the sensor.
 
 `i2cset -y 2 0x3f 0x04 3c` -- For one sensor
 
@@ -38,7 +40,7 @@ Now use the below commands to get the required information from the board
 
 As for this breadboard, there are 2 sensors we will have 2 registries (being 0x38, 0x3f)
 
-This sets each of the modes for the addresses of the devices on the busses to a continuous mode so that it would constantly be getting new information from the sensor.
+Next, you will need to get the information from the sensor thus:
 
 `i2cget -y 2 0x3f 0x06` -- This is getting the Low temp which is the smaller insignificant value for the temperature
 
@@ -47,5 +49,7 @@ This sets each of the modes for the addresses of the devices on the busses to a 
 `i2cget -y 2 0x38 0x06` -- This will be doing the same thing but just for the second sensor
 
 `i2cget -y 2 0x38 0x07`
+
+## Conversion
 
 Then once you get your values go to the datasheet and concatenate the values together to get the temperature. e.g. if you get 0x40, 0xec then to concatenate it would be 0x40ec. Perform a hexadecimal conversion to decimal (base 10) and multiply that value by 0.01 to get your temperature.
