@@ -33,6 +33,7 @@ Now use the below commands to get the required information from the board
 `i2cdetect -r 2` -- connect to the i2c 2nd bus, a table to registries will appear and the relevant register names would appear e.g. 38 3f
 
 `i2cset -y 2 0x3f 0x04 3c` -- For one sensor
+
 `i2cset -y 2 0x38 0x04 3c` -- For the other sensor
 
 As for this breadboard, there are 2 sensors we will have 2 registries (being 0x38, 0x3f)
@@ -40,9 +41,11 @@ As for this breadboard, there are 2 sensors we will have 2 registries (being 0x3
 This sets each of the modes for the addresses of the devices on the busses to a continuous mode so that it would constantly be getting new information from the sensor.
 
 `i2cget -y 2 0x3f 0x06` -- This is getting the Low temp which is the smaller insignificant value for the temperature
+
 `i2cget -y 2 0x3f 0x07` -- This is getting the High temp which would be the larger more significant value for temperature
 
 `i2cget -y 2 0x38 0x06` -- This will be doing the same thing but just for the second sensor
+
 `i2cget -y 2 0x38 0x07`
 
 Then once you get your values go to the datasheet and concatenate the values together to get the temperature. e.g. if you get 0x40, 0xec then to concatenate it would be 0x40ec. Perform a hexadecimal conversion to decimal (base 10) and multiply that value by 0.01 to get your temperature.
