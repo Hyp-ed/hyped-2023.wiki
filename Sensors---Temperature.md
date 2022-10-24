@@ -3,7 +3,7 @@ This will be a quick guide on how you would use commands to get values from the 
 
 ## 1 - Wiring the temperature sensor to the BeagleBone
 
-For this step just follow the image below to connect the pins to the right slots.
+For this step just follow the image below to connect the pins to the right slots. Make sure that it is the P9 slots.
 
 Black wire - ground
 Red wire - 3.3V
@@ -32,7 +32,7 @@ Now use the below commands to get the required information from the board
 
 `i2cdetect -r 2` -- connect to the i2c 2nd bus, a table to registries will appear and the relevant register names would appear e.g. 38 3f
 
-The next step is to set each of the modes for the addresses of the beaglebone on the buses to a continuous mode so that it would constantly be getting new information from the sensor.
+The next step is to set each of the modes for the addresses of the beaglebone on the buses to a continuous mode so that the board would constantly be getting new information from the sensor.
 
 `i2cset -y 2 0x3f 0x04 3c` -- For one sensor
 
@@ -40,7 +40,7 @@ The next step is to set each of the modes for the addresses of the beaglebone on
 
 As for this breadboard, there are 2 sensors we will have 2 registries (being 0x38, 0x3f)
 
-Next, you will need to get the information from the sensor thus:
+Next, you will get the information from the sensor, this can be done by typing these commands into the command line in ubuntu:
 
 `i2cget -y 2 0x3f 0x06` -- This is getting the Low temp which is the smaller insignificant value for the temperature
 
@@ -52,4 +52,4 @@ Next, you will need to get the information from the sensor thus:
 
 ## Conversion
 
-Then once you get your values go to the datasheet and concatenate the values together to get the temperature. e.g. if you get 0x40, 0xec then to concatenate it would be 0x40ec. Perform a hexadecimal conversion to decimal (base 10) and multiply that value by 0.01 to get your temperature.
+Then once you get your values go to the [datasheet](https://drive.google.com/drive/u/1/folders/1a5l6pK6GUZkSA-7M_AK9SVUBjzuE0wBi) (Page 23 onwards) and concatenate the values together to get the temperature. e.g. if you get 0x40 (being your high value), and 0xec (the low value) then to concatenate it would be 0x40ec. Perform hexadecimal to decimal (base 10) conversion and multiply that value by 0.01 to get your temperature.
