@@ -11,7 +11,7 @@ Green wire - I2C Clock
 Blue wire - I2C 
 Purple wire - Configuring either registry
 
-## 2 - Going into the BeagleBone ---
+## 2 - Going into the BeagleBone
 
 Once you connect the BeagleBone to your laptop then open ubuntu and type in the command 
 
