@@ -1,4 +1,4 @@
-# Using I2C  to get values
+# I2c communications with accelerometer 
 A quick guide on how you would be able to manually get values from the accelerometer.
 
 ## 1 - Wiring the accelerometer sensor to the BeagleBone
