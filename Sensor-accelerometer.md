@@ -6,10 +6,14 @@ A quick guide on how you would be able to manually get values from the accelerom
 For this step just follow the image below to connect the pins to the right slots. Make sure that it is the P9 slots.
 
 Black wire - ground
+
 Red wire - 3.3V
+
 Green wire - I2C Clock
+
 Blue wire - I2C 
-Purple wire - Configuring either registry
+
+Purple wire - Configures each sensor to a different register
 
 ## 2 - Going into the BeagleBone
 
@@ -30,7 +34,7 @@ Now use the below commands to get the required information from the board
 
 `i2cdetect -r 2` -- connect to the i2c 2nd bus, a table to registries will appear and the relevant register names would appear e.g. 38 3f
 
-The next step is to set each of the modes for the addresses of the beaglebone on the buses to a continuous mode so that the board would constantly be getting new information from the sensor.
+The next step is to set the modes for the addresses on the beaglebone so that you would .
 
 `i2cset -y 2 0x3f 0x04 3c` -- For one sensor
 
