@@ -8,7 +8,7 @@ For this step just follow the image below to connect the pins to the right slots
 Black wire - ground
 Red wire - 3.3V
 Green wire - I2C tick
-Blue wire I2C 
+Blue wire - I2C 
 
 [height = 200px](https://hypedunlimited.slack.com/files/U02GDS794MB/F045ZJH5ZC4/image.png)
 
@@ -28,7 +28,7 @@ It will then request a password from you which is temppwd
 
 Now use the below commands to get the required information from the board
 
-`i2cdetect` -l -- lists all the different __ on the beaglebone
+`i2cdetect -l` -- lists all the different busses on the beaglebone
 
 `i2cdetect -r 2` -- connect to the i2c 2nd bus, a table to registries will appear and the relevant register names would appear e.g. 38 3f
 
