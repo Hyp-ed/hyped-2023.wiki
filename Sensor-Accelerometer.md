@@ -60,6 +60,10 @@ Repeat this with `0x2a 0x2b` for the y-axis low and high and `0x2c 0x2d` for the
 
 Repeat all the previous steps but with 0x19 to get the reading from the other sensor
 
+###This is an example of how it looks in a command line
+
+![](https://github.com/HTTYDKing/Hypedextra/blob/0122a4d44611af07d5b0af5678b2fd226da4fd59/Accelerometer%20set%20up.png)
+
 ## Conversion
 
 Then once you get your values go to the [datasheet](https://drive.google.com/drive/u/1/folders/1a5l6pK6GUZkSA-7M_AK9SVUBjzuE0wBi) (Page 57 onwards) and concatenate the values together to get the acceleration. e.g. if you get 0x00 (being your high value), and 0xec (the low value) then to concatenate it would be 0x00ec. Perform hexadecimal to decimal (base 10) conversion and multiply that value by 0.01 to get your acceleration. If the sensor is stationary the x-axis and y-axis acceleration should be 0 but the z-axis acceleration will be 1.
