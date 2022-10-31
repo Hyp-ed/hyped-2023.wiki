@@ -1,4 +1,4 @@
-# I2c communications with accelerometer 
+# I2C communications with accelerometer 
 A quick guide on how you would be able to manually get values from the accelerometer.
 
 ## 1 - Wiring the accelerometer sensor to the BeagleBone
@@ -13,7 +13,7 @@ Green wire - I2C Clock
 
 Blue wire - I2C 
 
-Purple wire - Configures each sensor to a different register
+Purple wire - Configures each sensor to a different register (should not be connected to the beagle board)
 
 ## 2 - Going into the BeagleBone
 
