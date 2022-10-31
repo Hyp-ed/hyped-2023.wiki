@@ -10,7 +10,6 @@ Red wire - 3.3V
 Green wire - I2C tick
 Blue wire - I2C 
 
-[height = 200px](https://hypedunlimited.slack.com/files/U02GDS794MB/F045ZJH5ZC4/image.png)
 
 
 ## 2 - Going into the BeagleBone
@@ -49,6 +48,10 @@ Next, you will get the information from the sensor, this can be done by typing t
 `i2cget -y 2 0x38 0x06` -- This will be doing the same thing but just for the second sensor
 
 `i2cget -y 2 0x38 0x07`
+
+###The image below is an example of how it would look in the command line
+
+![](https://github.com/HTTYDKing/Hypedextra/blob/a942607947bd6053a7c32dbc3ae3d8b3b3c08436/Tempuature%20Sensor%20set%20up.png)
 
 ## Conversion
 
