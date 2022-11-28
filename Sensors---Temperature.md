@@ -33,9 +33,9 @@ Now use the below commands to get the required information from the board
 
 The next step is to set each of the modes, for the addresses of the beaglebone to be in continuous mode so that the board would constantly be getting new information from the sensor.
 
-`i2cset -y 2 0x3f 0x04 3c` -- For one sensor
+`i2cset -y 2 0x3f 0x04 0x3c` -- For one sensor
 
-`i2cset -y 2 0x38 0x04 3c` -- For the other sensor
+`i2cset -y 2 0x38 0x04 0x3c` -- For the other sensor
 
 As for this breadboard, there are 2 sensors we will have 2 registries (being 0x38, 0x3f)
 
