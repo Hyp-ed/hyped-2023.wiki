@@ -4,6 +4,7 @@
 > Do not use this if you have already setup the Rockets before. It will completely reset them.
 
 Setup computer: first-time setup computer, will be replaced with the BBB later
+
 Base station computer: the mission control/base station computer
 
 ### Physical setup
