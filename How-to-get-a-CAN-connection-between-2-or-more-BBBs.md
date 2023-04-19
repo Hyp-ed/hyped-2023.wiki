@@ -34,6 +34,30 @@ On both BBBs, enable the pins using `config-pin p9.24 can` and `config-pin p9.26
 
 Then, enable the CAN interface using `sudo /sbin/ip link set can1 up type can bitrate 10000`.
 
+Here is a bash script that will quickly perform the above:
+```bash
+#!/usr/bin/env bash
+
+
+if [[ $# != 1 ]]; then
+  echo "Provide 1 argument for bitrate"
+  exit 1
+fi
+
+config-pin p9.19 can
+config-pin p9.20 can
+config-pin p9.24 can
+config-pin p9.26 can
+echo "Enabled CAN on pins p9.19, p9.20, p9.24, p9.26"
+
+sudo /sbin/ip link set can0 down
+sudo /sbin/ip link set can1 down
+sudo /sbin/ip link set can0 up type can bitrate $1
+sudo /sbin/ip link set can1 up type can bitrate $1
+echo "Started can interfaces can0 and can1 with bitrate $1"
+
+```
+
 Now, run `ifconfig`. You should see CAN1 as one of the results.
 
 ### 4. Send and receive a message using can-lib
