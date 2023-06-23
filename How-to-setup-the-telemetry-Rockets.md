@@ -1,13 +1,12 @@
 # Using the Telemetry module and Rockets
 
-## **First-time** Rocket setup only
+> **Warning**
 > Do not use this if you have already setup the Rockets before. It will completely reset them.
 
 Setup computer: first-time setup computer, will be replaced with the BBB later
-
 Base station computer: the mission control/base station computer
 
-### Physical setup
+# Physical setup
 > The pod Rocket is denoted by a blue dot next to the ethernet port
 
 1. Plug in both Rocket adapters into sockets
@@ -19,8 +18,9 @@ Base station computer: the mission control/base station computer
   - Keeping the implemented in the reset hole, **power off** the Rocket (turn off the PoE adapter) and wait for 30 seconds
   - Still keeping the implement in the reset hole, **power on** the Rocket (turn on the PoE adapter) and wait for 30 seconds
 
-### Base-station computer
-#### IP Configuration
+# Base-station
+## Base-station computer
+### IP Configuration
 - Configure static IP address for ethernet interface
   - This will depend on your operating system, but typically under network settings somewhere
   - Set IP address to `192.168.1.40`
@@ -30,7 +30,8 @@ Base station computer: the mission control/base station computer
   - If request times out or other error, restart Rocket and try again
 - If ping above works, go to `192.168.1.20` in the browser, where AirOS login screen should show up
 
-#### AirOS Configuration
+## Base-station Rocket (no blue dot)
+### Base AirOS Configuration
 - Login using the details below
   - _Username_: `ubnt`
   - _Password_: `ubnt`
@@ -60,8 +61,9 @@ _Go back to `192.168.1.20` in the browser, and it will prompt you to log you in 
 
 > Note, to now access the AirOS page again, go to `192.168.1.100`
 
-### Setup computer
-#### IP Configuration
+# Pod
+## Setup computer
+### IP Configuration
 - Configure static IP address for ethernet interface
   - This will depend on your operating system, but typically under network settings somewhere
   - Set IP address to `192.168.1.50`
@@ -71,7 +73,7 @@ _Go back to `192.168.1.20` in the browser, and it will prompt you to log you in 
   - If request times out or other error, restart Rocket and try again
 - If ping above works, go to `192.168.1.20` in browser, where AirOS login screen should show up
 
-#### AirOS Configuration
+## Pod Rocket (blue dot)
 - Login using the details below
   - _Username_: `ubnt`
   - _Password_: `ubnt`
@@ -98,7 +100,7 @@ _Go back to `192.168.1.20` in the browser, and it will prompt you to log you in 
   - Set `Subnet Mask` to `255.255.255.0`
   - Click `Change` button in bottom right, and apply changes
 
-### Beaglebone
+## Beaglebone
 
 - Now unplug the ethernet cable from the station computer and plug it into the beaglebone
 - Assign the beaglebone ethernet network interface a static ip:
