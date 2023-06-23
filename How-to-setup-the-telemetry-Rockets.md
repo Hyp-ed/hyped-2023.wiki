@@ -109,3 +109,21 @@ _Go back to `192.168.1.20` in the browser, and it will prompt you to log you in 
   - This command must be run everytime the beaglebone is rebooted
 - Test connection to the access point computer
   - `ping 192.168.1.40`
+
+### BBB Static IP Settings
+- Add the following lines to `/etc/network/interfaces`:
+```
+auto eth0
+iface eth0 inet static
+address 192.168.1.50
+gateway 192.168.1.20
+netmask 255.255.255.0
+```
+- Disable `connman`: `sudo nano /etc/connman/main.conf` and add `eth0` to `NetworkInterfaceBlacklist`.
+- Add startup script to enable `eth0` interface: `sudo nano /etc/rc.local` and add the following:
+```
+#!/bin/bash
+ifup eth0
+exit 0
+```
+- Make `rc.local` file executable: `sudo chmod +x /etc/rc.local`.
